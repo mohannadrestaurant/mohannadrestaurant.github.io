@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261209g";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210a";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f">
 <title>Kitchen</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +21,7 @@ h1{font-size:22px}h1 small{display:block;font-size:12px;color:#8f9aa6;font-weigh
 <header><h1>🍳 شاشة المطبخ<small><span id=bn></span> · الطلبات مباشرة</small></h1><div class=tabs id=tabs></div><button class=snd onclick="Auth.changePw()">🔑 كلمة السر</button><button class=snd onclick="DB.signOut().then(()=>location.reload())">خروج</button><button class=snd id=snd onclick="enableSound()">🔔 تفعيل الصوت</button></header>
 <div class=grid id=grid></div>
 <div class=mode id=mode></div>
-<script src="config.js?v=20261209g"></script><script src="db.js?v=20261209g"></script><script src="auth.js?v=20261209g"></script>
+<script src="config.js?v=20261210a"></script><script src="db.js?v=20261210a"></script><script src="auth.js?v=20261210a"></script>
 <script>
 const $=id=>document.getElementById(id);
 const TABS=[['new','جديد'],['preparing','قيد التحضير'],['ready','جاهز'],['done','تم']];
@@ -37,6 +37,6 @@ function draw(){
  $('grid').innerHTML=l.length?l.map(o=>`<div class="card glass ${o.status}"><div class=hd><span class=tb>طاولة ${o.table||'-'}</span><span class=tm>${tm(o.createdAt)}</span></div>${o.items.map(i=>`<div class=ln><span>${i.name_ar}</span><b>× ${i.qty}</b></div>`).join('')}${o.notes?`<div class=nt>📝 ${o.notes}</div>`:''}<div class=tot>المجموع ₪ ${o.total}</div>${NEXT[o.status]?`<div class=act><button class="${o.status=='preparing'?'g':''}" onclick="DB.setStatus('${o.id}','${NEXT[o.status][0]}')">${NEXT[o.status][1]}</button>${o.status!='done'?`<button class=g style="flex:0 0 auto;background:#ff9a9a22;color:#ff9a9a" onclick="if(confirm('إلغاء هاد الطلب؟'))DB.setStatus('${o.id}','cancelled')">إلغاء</button>`:''}</div>`:''}</div>`).join(''):`<div class=empty>ما في طلبات هون هلا</div>`;
 }
 function start(){DB.watchOrders(l=>{O=l;const n=l.filter(o=>o.status=='new').length;if(seen!==null&&n>seen)beep();seen=n;draw()})}
-Auth.guard(['kitchen','owner'],start,'شاشة المطبخ');
+Auth.guard(['kitchen','manager','owner'],start,'شاشة المطبخ');
 $('mode').textContent=DB.mode=='live'?'متصل: الطلبات من كل الأجهزة بتظهر هون مباشرة':'وضع تجريبي: الطلبات على نفس الجهاز فقط';
 document.getElementById('bn').textContent=BRAND.restaurant.name_ar;brandTitle('Kitchen');</script></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261209g";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b0f">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210a";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b0f">
 <title>مطعم مهند · Menu</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -60,7 +60,7 @@ h2{font-size:15px;color:#cfd6dd;font-weight:500;padding:0 20px;margin:22px 0 10p
 <div class=toast id=toast></div>
 <div class=sheet id=sheet><div class=sh id=sh style="position:relative"></div></div>
 <div class=sheet id=csheet><div class=sh id=csh style="position:relative"></div></div>
-<script src="config.js?v=20261209g"></script><script src="db.js?v=20261209g"></script>
+<script src="config.js?v=20261210a"></script><script src="db.js?v=20261210a"></script>
 <script>
 let D,L=localStorage.lang||'ar',C='all',Q='',CART={};
 try{CART=JSON.parse(localStorage.cart||'{}')}catch(e){}
@@ -84,7 +84,7 @@ function rowBtn(i){
         :`<button class=addb onclick="event.stopPropagation();addTo('${i.id}')">+</button>`}
 function render(){D.restaurant=Object.assign({},D.restaurant,BRAND.restaurant);document.title=BRAND.restaurant.name_ar+' · Menu';{const lg=$('lg');lg.innerHTML=BRAND.logoImage?'<img src="'+BRAND.logoImage+'" style="width:100%;height:100%;object-fit:cover;border-radius:15px">':BRAND.logoText}
  const r=D.restaurant;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
- $('rn').textContent=L=='ar'?r.name_ar:r.name_en;$('tg').textContent=(L=='ar'?r.tagline_ar:r.tagline_en)+(tn?' · '+T[L].tbl+' '+tn:'');
+ $('rn').textContent=L=='ar'?r.name_ar:r.name_en;$('tg').textContent=(L=='ar'?r.tagline_ar:r.tagline_en)+(tn?' · '+T[L].tbl+' '+tn:'')+(BRAND.hoursText?' · 🕒 '+BRAND.hoursText:'');
  $('lang').textContent=L=='ar'?'EN':'عربي';$('q').placeholder=T[L].s;document.title=$('rn').textContent;
  const chef=D.items.find(i=>i.chef&&i.available);
  $('chefw').innerHTML=chef&&!Q&&C=='all'?`<h2>${T[L].pick}</h2><div class=feat onclick="open_('${chef.id}')"><div class=t><small>${T[L].chef}</small><b>${nm(chef)}</b><p>${ds(chef)}</p><div class=pr>${cur()} ${chef.price}</div></div><div class=art>${art(chef,170)}</div></div>`:'';

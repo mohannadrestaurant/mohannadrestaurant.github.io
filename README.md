@@ -4,8 +4,9 @@ Static site (HTML/JS/CSS, no build step). Backend: Supabase (Auth, Postgres with
 
 ## Files
 - index.html: customer menu (open as ?t=TABLE_NUMBER)
-- kitchen.html: kitchen screen (login, role kitchen)
-- dashboard.html: owner dashboard (login, role owner): orders, menu, history, staff, expenses and profit, settings
+- kitchen.html: kitchen screen (login, roles kitchen/manager/owner)
+- dashboard.html: owner/manager dashboard with separate sections: Home (stats + weekly chart), Orders, Menu (add/edit/hide), Staff, Expenses + profit, Reports (best/worst sellers, peak hours, monthly report print/CSV), Tables + QR printing, History, Settings + accounts (owner only)
+- qrcode.js: QR generator (qrcode-generator, MIT)
 - config.js: BRAND (name, colors, currency) and the public Supabase URL + anon key
 - db.js, auth.js: data and login layer
 - menu.json, img/: menu data and food photos
@@ -25,7 +26,7 @@ The anon key in config.js is public by design; data is protected by the RLS rule
 ## Own backend
 1. Create a free Supabase project.
 2. SQL editor: run backend.sql.
-3. Authentication: create the owner and kitchen users, then insert their roles into public.profiles (role 'owner' or 'kitchen').
+3. Authentication: create the owner and kitchen users, then insert their roles into public.profiles (role 'owner', 'manager' or 'kitchen'). More accounts can be created later from Dashboard > Settings > Accounts.
 4. Put your project URL and anon key in config.js.
 
 ## Deploy (free)

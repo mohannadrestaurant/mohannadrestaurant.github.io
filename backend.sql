@@ -57,6 +57,7 @@ create policy img_owner_del on storage.objects for delete to authenticated using
 revoke all on public.orders, public.config, public.profiles from anon;
 grant select on public.config to anon;
 
+
 -- daily history (pg_cron close_days)
 alter table public.orders drop constraint if exists orders_status_check;
 create or replace function public.orders_guard() returns trigger language plpgsql as $$ begin
@@ -81,13 +82,7 @@ revoke all on function public.close_days(int) from public, anon, authenticated;
 create extension if not exists pg_cron;
 select cron.unschedule('close-days') where exists (select 1 from cron.job where jobname='close-days');
 select cron.schedule('close-days','*/10 * * * *','select public.close_days()');
-insert into public.orders(table_no,items,total,notes,status,created_at) values
-('1','[]',100,'zz-test','done',((extract(epoch from (timestamp '2026-12-07 13:00' at time zone 'Asia/Gaza')))*1000)::bigint),
-('2','[]',150,'zz-test','done',((extract(epoch from (timestamp '2026-12-07 23:50' at time zone 'Asia/Gaza')))*1000)::bigint),
-('3','[]',999,'zz-test','cancelled',((extract(epoch from (timestamp '2026-12-07 15:00' at time zone 'Asia/Gaza')))*1000)::bigint),
-('4','[]',80,'zz-test','done',((extract(epoch from (timestamp '2026-12-08 00:05' at time zone 'Asia/Gaza')))*1000)::bigint);
-select public.close_days(3650);
-select day,orders,sales,cancelled from public.daily_history order by day;
+
 
 -- staff
 create table if not exists public.staff(id uuid primary key default gen_random_uuid(), name text not null check (length(name) between 1 and 80), phone text not null default '' check (length(phone)<=30), role text not null check (length(role) between 1 and 60), pay numeric not null check (pay>=0), period text not null default 'monthly' check (period in ('monthly','weekly')), note text not null default '' check (length(note)<=200), active boolean not null default true, created_at timestamptz not null default now());
@@ -95,7 +90,7 @@ alter table public.staff enable row level security;
 revoke all on public.staff from anon;
 drop policy if exists staff_owner_all on public.staff;
 create policy staff_owner_all on public.staff for all to authenticated using (public.my_role()='owner') with check (public.my_role()='owner');
-select 'ok' r;
+
 
 -- expenses
 create table if not exists public.expenses(id uuid primary key default gen_random_uuid(), day date not null, category text not null check (category in ('ingredients','rent','utilities','salaries','maintenance','other')), amount numeric not null check (amount>=0), note text not null default '' check (length(note)<=200), created_at timestamptz not null default now());
@@ -103,4 +98,64 @@ alter table public.expenses enable row level security;
 revoke all on public.expenses from anon;
 drop policy if exists exp_owner_all on public.expenses;
 create policy exp_owner_all on public.expenses for all to authenticated using (public.my_role()='owner') with check (public.my_role()='owner');
-select 'ok' r;
+
+
+-- roles (owner/manager/kitchen), accounts, settings policies
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('owner','manager','kitchen'));
+drop policy if exists orders_staff_read on public.orders;
+drop policy if exists orders_staff_upd on public.orders;
+create policy orders_staff_read on public.orders for select to authenticated using (public.my_role() in ('owner','manager','kitchen'));
+create policy orders_staff_upd on public.orders for update to authenticated using (public.my_role() in ('owner','manager','kitchen')) with check (public.my_role() in ('owner','manager','kitchen'));
+drop policy if exists config_owner_ins on public.config;
+drop policy if exists config_owner_upd on public.config;
+create policy config_staff_ins on public.config for insert to authenticated with check (public.my_role()='owner' or (public.my_role()='manager' and key='menu'));
+create policy config_staff_upd on public.config for update to authenticated using (public.my_role()='owner' or (public.my_role()='manager' and key='menu')) with check (public.my_role()='owner' or (public.my_role()='manager' and key='menu'));
+drop policy if exists hist_owner_read on public.daily_history;
+create policy hist_owner_read on public.daily_history for select to authenticated using (public.my_role() in ('owner','manager'));
+drop policy if exists staff_owner_all on public.staff;
+create policy staff_owner_all on public.staff for all to authenticated using (public.my_role() in ('owner','manager')) with check (public.my_role() in ('owner','manager'));
+drop policy if exists exp_owner_all on public.expenses;
+create policy exp_owner_all on public.expenses for all to authenticated using (public.my_role() in ('owner','manager')) with check (public.my_role() in ('owner','manager'));
+drop policy if exists prof_owner_read on public.profiles;
+create policy prof_owner_read on public.profiles for select to authenticated using (public.my_role()='owner');
+drop policy if exists img_owner_ins on storage.objects;
+drop policy if exists img_owner_upd on storage.objects;
+drop policy if exists img_owner_del on storage.objects;
+create policy img_owner_ins on storage.objects for insert to authenticated with check (bucket_id='menu-images' and public.my_role() in ('owner','manager'));
+create policy img_owner_upd on storage.objects for update to authenticated using (bucket_id='menu-images' and public.my_role() in ('owner','manager'));
+create policy img_owner_del on storage.objects for delete to authenticated using (bucket_id='menu-images' and public.my_role() in ('owner','manager'));
+create or replace function public.list_accounts() returns table(user_id uuid,email text,role text) language sql security definer stable set search_path=public,auth as $$
+ select p.user_id,u.email::text,p.role from public.profiles p join auth.users u on u.id=p.user_id where public.my_role()='owner' order by p.role,u.email $$;
+create or replace function public.create_account(p_email text,p_password text,p_role text) returns uuid language plpgsql security definer set search_path=public,auth,extensions as $$
+declare uid uuid:=gen_random_uuid(); e text:=lower(trim(p_email));
+begin
+ if public.my_role() is distinct from 'owner' then raise exception 'not allowed'; end if;
+ if p_role not in ('manager','kitchen') then raise exception 'bad role'; end if;
+ if e !~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$' then raise exception 'bad email'; end if;
+ if length(p_password)<8 or length(p_password)>72 then raise exception 'bad password'; end if;
+ if exists(select 1 from auth.users where email=e) then raise exception 'exists'; end if;
+ insert into auth.users(instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change_token_new,email_change,email_change_token_current,reauthentication_token,phone_change,phone_change_token)
+ values('00000000-0000-0000-0000-000000000000',uid,'authenticated','authenticated',e,crypt(p_password,gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','','','','','');
+ insert into auth.identities(id,user_id,provider_id,identity_data,provider,last_sign_in_at,created_at,updated_at)
+ values(gen_random_uuid(),uid,uid::text,jsonb_build_object('sub',uid::text,'email',e,'email_verified',true),'email',now(),now(),now());
+ insert into public.profiles(user_id,role) values(uid,p_role);
+ return uid;
+end $$;
+create or replace function public.delete_account(p_uid uuid) returns void language plpgsql security definer set search_path=public,auth as $$
+begin
+ if public.my_role() is distinct from 'owner' then raise exception 'not allowed'; end if;
+ if p_uid=auth.uid() then raise exception 'cannot delete yourself'; end if;
+ if (select role from public.profiles where user_id=p_uid) is distinct from 'manager' and (select role from public.profiles where user_id=p_uid) is distinct from 'kitchen' then raise exception 'not allowed'; end if;
+ delete from auth.users where id=p_uid;
+end $$;
+create or replace function public.set_account_password(p_uid uuid,p_password text) returns void language plpgsql security definer set search_path=public,auth,extensions as $$
+begin
+ if public.my_role() is distinct from 'owner' then raise exception 'not allowed'; end if;
+ if length(p_password)<8 or length(p_password)>72 then raise exception 'bad password'; end if;
+ if (select role from public.profiles where user_id=p_uid) not in ('manager','kitchen') then raise exception 'not allowed'; end if;
+ update auth.users set encrypted_password=crypt(p_password,gen_salt('bf')),updated_at=now() where id=p_uid;
+end $$;
+revoke all on function public.list_accounts(), public.create_account(text,text,text), public.delete_account(uuid), public.set_account_password(uuid,text) from public, anon;
+grant execute on function public.list_accounts(), public.create_account(text,text,text), public.delete_account(uuid), public.set_account_password(uuid,text) to authenticated;
+

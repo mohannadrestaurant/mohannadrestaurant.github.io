@@ -17,7 +17,7 @@ if(!cfg){
  DB.addOrder=async o=>{const l=get('orders',[]);o.id='L'+Date.now();l.push(o);put('orders',l);return o.id};
  DB.setStatus=async(id,s)=>{const l=get('orders',[]);const o=l.find(x=>x.id==id);if(o){o.status=s;put('orders',l)}};
  DB.uploadImage=async(blob)=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
- DB.watchMenu=()=>{};
+ DB.watchMenu=()=>{};DB.getSettings=async()=>null;DB.saveSettings=async s=>{};DB.accounts=async()=>[];DB.createAccount=async()=>{};DB.deleteAccount=async()=>{};DB.setAccountPw=async()=>{};
  DB.saveMenu=async()=>{};
 }else{
  const P=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(m=>m.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'mm-auth'}}));
@@ -40,6 +40,11 @@ if(!cfg){
  DB.setStatus=async(id,s)=>{const c=await P;const {error}=await c.from('orders').update({status:s}).eq('id',id);if(error)throw error};
  DB.watchMenu=cb=>{sub('config',async()=>{const c=await P;const {data}=await c.from('config').select('data').eq('key','menu').maybeSingle();cb(data?data.data:null)})};
  DB.uploadImage=async(blob,key)=>{const c=await P;const path='items/'+key+'-'+Date.now()+'.jpg';const {error}=await c.storage.from('menu-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;return cfg.url+'/storage/v1/object/public/menu-images/'+path};
+ DB.saveSettings=async s=>{const c=await P;const {error}=await c.from('config').upsert({key:'settings',data:s});if(error)throw error};
+ DB.accounts=async()=>{const c=await P;const {data,error}=await c.rpc('list_accounts');if(error)throw error;return data||[]};
+ DB.createAccount=async(e,p,r)=>{const c=await P;const {error}=await c.rpc('create_account',{p_email:e,p_password:p,p_role:r});if(error)throw error};
+ DB.deleteAccount=async id=>{const c=await P;const {error}=await c.rpc('delete_account',{p_uid:id});if(error)throw error};
+ DB.setAccountPw=async(id,p)=>{const c=await P;const {error}=await c.rpc('set_account_password',{p_uid:id,p_password:p});if(error)throw error};
  DB.saveMenu=async m=>{const c=await P;const {error}=await c.from('config').upsert({key:'menu',data:m});if(error)throw error};
 }
 window.DB=DB;
