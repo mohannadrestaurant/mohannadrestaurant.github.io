@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210a";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210b";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f">
 <title>Kitchen</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,10 +18,10 @@ h1{font-size:22px}h1 small{display:block;font-size:12px;color:#8f9aa6;font-weigh
 .empty{text-align:center;color:#8f9aa6;padding:70px 20px;grid-column:1/-1}
 .mode{font-size:11px;color:#8f9aa6;margin-top:18px;text-align:center;line-height:1.8}
 </style></head><body>
-<header><h1>🍳 شاشة المطبخ<small><span id=bn></span> · الطلبات مباشرة</small></h1><div class=tabs id=tabs></div><button class=snd onclick="Auth.changePw()">🔑 كلمة السر</button><button class=snd onclick="DB.signOut().then(()=>location.reload())">خروج</button><button class=snd id=snd onclick="enableSound()">🔔 تفعيل الصوت</button></header>
+<header><h1>🍳 شاشة المطبخ<small><span id=bn></span> · الطلبات مباشرة</small></h1><div class=tabs id=tabs></div><button class=snd id=snd onclick="enableSound()">🔔 تفعيل الصوت</button></header>
 <div class=grid id=grid></div>
 <div class=mode id=mode></div>
-<script src="config.js?v=20261210a"></script><script src="db.js?v=20261210a"></script><script src="auth.js?v=20261210a"></script>
+<script src="config.js?v=20261210b"></script><script src="db.js?v=20261210b"></script><script src="auth.js?v=20261210b"></script>
 <script>
 const $=id=>document.getElementById(id);
 const TABS=[['new','جديد'],['preparing','قيد التحضير'],['ready','جاهز'],['done','تم']];

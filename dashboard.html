@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210a";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210b";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#0a0b0f url(bg.png) center top/cover fixed;color:#f4efe8;font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;max-width:1000px;margin:auto;padding:18px 16px 60px}
 .glass{background:linear-gradient(180deg,#ffffff14,#ffffff08);border:1px solid #ffffff1f;border-radius:22px;backdrop-filter:blur(14px)}
@@ -32,7 +32,7 @@ h1{font-size:22px}.sub{color:#9aa6b2;font-size:12px;margin:3px 0 18px}.hd{displa
  body.pr-all .tgrid,body.pr-one .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}body.pr-one .tcard:not(.sel){display:none}body.pr-one .tgrid{grid-template-columns:1fr}.tcard{border:2px solid #000!important;border-radius:18px!important;page-break-inside:avoid;padding:24px}.tq{width:240px}.tn,.tt{color:#000!important}.ts{color:#333!important}.tl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div id=app></div>
-<script src="qrcode.js"></script><script src="config.js?v=20261210a"></script><script src="db.js?v=20261210a"></script><script src="auth.js?v=20261210a"></script>
+<script src="qrcode.js"></script><script src="config.js?v=20261210b"></script><script src="db.js?v=20261210b"></script><script src="auth.js?v=20261210b"></script>
 <script>
 let OR=[],HIST=[];const gday=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Gaza'}).format(t);
 function todayOrders(){const t=gday(Date.now());return OR.filter(x=>x.status!='cancelled'&&gday(x.createdAt)==t)}
