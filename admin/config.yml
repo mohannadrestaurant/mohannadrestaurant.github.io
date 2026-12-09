@@ -1,0 +1,45 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "uploads"
+public_folder: "/uploads"
+locale: ar
+collections:
+  - name: menu
+    label: المنيو
+    files:
+      - name: menu
+        label: menu.json
+        file: menu.json
+        fields:
+          - label: المطعم
+            name: restaurant
+            widget: object
+            fields:
+              - {label: الاسم بالعربي, name: name_ar, widget: string}
+              - {label: Name EN, name: name_en, widget: string}
+              - {label: العملة, name: currency, widget: string}
+              - {label: هاتف, name: phone, widget: string}
+              - {label: ترحيب عربي, name: tagline_ar, widget: string}
+              - {label: Tagline EN, name: tagline_en, widget: string}
+          - label: الفئات
+            name: categories
+            widget: list
+            fields:
+              - {label: id, name: id, widget: string}
+              - {label: عربي, name: ar, widget: string}
+              - {label: English, name: en, widget: string}
+          - label: الأصناف
+            name: items
+            widget: list
+            fields:
+              - {label: id, name: id, widget: string}
+              - {label: الفئة (id), name: category, widget: string}
+              - {label: الاسم, name: name_ar, widget: string}
+              - {label: Name, name: name_en, widget: string}
+              - {label: الوصف, name: desc_ar, widget: text, required: false}
+              - {label: Description, name: desc_en, widget: text, required: false}
+              - {label: السعر, name: price, widget: number}
+              - {label: لون, name: tone, widget: color}
+              - {label: متوفر, name: available, widget: boolean, default: true}
+              - {label: اختيار الشيف, name: chef, widget: boolean, default: false}

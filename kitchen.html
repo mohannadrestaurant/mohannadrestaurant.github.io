@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261209g";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f">
+<title>Kitchen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0b0f url(bg.png) center top/cover fixed;color:#f4efe8;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:18px}
+.glass{background:linear-gradient(180deg,#ffffff14,#ffffff08);border:1px solid #ffffff1f;border-radius:20px;backdrop-filter:blur(14px)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+h1{font-size:22px}h1 small{display:block;font-size:12px;color:#8f9aa6;font-weight:400;margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:9px 16px;border-radius:16px;border:1px solid #ffffff1f;background:#ffffff0d;color:#cfd6dd;font:inherit;font-size:14px;cursor:pointer}.tab.on{background:linear-gradient(160deg,var(--teal),#1f8f7a);color:#04211b;font-weight:700;border-color:transparent}
+.snd{padding:9px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 33%,transparent);background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{padding:16px}.card.new{border-color:color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 33%,transparent),0 10px 30px color-mix(in srgb,var(--gold) 13%,transparent)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tb{font-size:22px;font-weight:800;color:var(--gold)}.tm{font-size:12px;color:#8f9aa6}
+.ln{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:15px}.ln b{color:var(--teal);font-family:sans-serif}
+.nt{margin-top:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);font-size:13px}
+.tot{margin-top:10px;font-size:13px;color:#9aa6b2}
+.act{display:flex;gap:8px;margin-top:12px}.act button{flex:1;padding:12px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(135deg,var(--gold),#c18a3f);color:#2a1a08}.act button.g{background:var(--teal);color:#04211b}
+.empty{text-align:center;color:#8f9aa6;padding:70px 20px;grid-column:1/-1}
+.mode{font-size:11px;color:#8f9aa6;margin-top:18px;text-align:center;line-height:1.8}
+</style></head><body>
+<header><h1>🍳 شاشة المطبخ<small><span id=bn></span> · الطلبات مباشرة</small></h1><div class=tabs id=tabs></div><button class=snd onclick="Auth.changePw()">🔑 كلمة السر</button><button class=snd onclick="DB.signOut().then(()=>location.reload())">خروج</button><button class=snd id=snd onclick="enableSound()">🔔 تفعيل الصوت</button></header>
+<div class=grid id=grid></div>
+<div class=mode id=mode></div>
+<script src="config.js?v=20261209g"></script><script src="db.js?v=20261209g"></script><script src="auth.js?v=20261209g"></script>
+<script>
+const $=id=>document.getElementById(id);
+const TABS=[['new','جديد'],['preparing','قيد التحضير'],['ready','جاهز'],['done','تم']];
+const NEXT={new:['preparing','ابدأ التحضير'],preparing:['ready','جاهز ✓'],ready:['done','تم التسليم']};
+let F='new',O=[],seen=null,snd=false,ctx;
+function enableSound(){ctx=new (window.AudioContext||window.webkitAudioContext)();snd=true;$('snd').textContent='🔔 الصوت شغال';beep()}
+function beep(){if(!snd)return;const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.2;o.start();setTimeout(()=>{o.frequency.value=1175},150);setTimeout(()=>o.stop(),380)}
+const tm=t=>new Date(t).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+function draw(){
+ const cnt=s=>O.filter(o=>o.status==s).length;
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${F==k?'on':''}" onclick="F='${k}';draw()">${n} · ${cnt(k)}</button>`).join('');
+ const l=O.filter(o=>o.status==F&&o.status!='cancelled').sort((a,b)=>F=='done'?b.createdAt-a.createdAt:a.createdAt-b.createdAt);
+ $('grid').innerHTML=l.length?l.map(o=>`<div class="card glass ${o.status}"><div class=hd><span class=tb>طاولة ${o.table||'-'}</span><span class=tm>${tm(o.createdAt)}</span></div>${o.items.map(i=>`<div class=ln><span>${i.name_ar}</span><b>× ${i.qty}</b></div>`).join('')}${o.notes?`<div class=nt>📝 ${o.notes}</div>`:''}<div class=tot>المجموع ₪ ${o.total}</div>${NEXT[o.status]?`<div class=act><button class="${o.status=='preparing'?'g':''}" onclick="DB.setStatus('${o.id}','${NEXT[o.status][0]}')">${NEXT[o.status][1]}</button>${o.status!='done'?`<button class=g style="flex:0 0 auto;background:#ff9a9a22;color:#ff9a9a" onclick="if(confirm('إلغاء هاد الطلب؟'))DB.setStatus('${o.id}','cancelled')">إلغاء</button>`:''}</div>`:''}</div>`).join(''):`<div class=empty>ما في طلبات هون هلا</div>`;
+}
+function start(){DB.watchOrders(l=>{O=l;const n=l.filter(o=>o.status=='new').length;if(seen!==null&&n>seen)beep();seen=n;draw()})}
+Auth.guard(['kitchen','owner'],start,'شاشة المطبخ');
+$('mode').textContent=DB.mode=='live'?'متصل: الطلبات من كل الأجهزة بتظهر هون مباشرة':'وضع تجريبي: الطلبات على نفس الجهاز فقط';
+document.getElementById('bn').textContent=BRAND.restaurant.name_ar;brandTitle('Kitchen');</script></body></html>

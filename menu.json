@@ -1,0 +1,321 @@
+{
+  "restaurant": {
+    "name_ar": "مطعم مهند",
+    "name_en": "Mohannad's Restaurant",
+    "currency": "₪",
+    "phone": "+970-000-0000",
+    "tagline_ar": "أهلاً وسهلاً",
+    "tagline_en": "Welcome",
+    "whatsapp": "972594645024"
+  },
+  "categories": [
+    {
+      "id": "oriental",
+      "ar": "مشرقي",
+      "en": "Oriental"
+    },
+    {
+      "id": "western",
+      "ar": "غربي",
+      "en": "Western"
+    },
+    {
+      "id": "salads",
+      "ar": "سلطات",
+      "en": "Salads"
+    },
+    {
+      "id": "desserts",
+      "ar": "حلويات",
+      "en": "Desserts"
+    },
+    {
+      "id": "drinks",
+      "ar": "مشروبات",
+      "en": "Drinks"
+    },
+    {
+      "id": "mojito",
+      "ar": "موهيتو",
+      "en": "Mojito"
+    }
+  ],
+  "items": [
+    {
+      "id": "o1",
+      "category": "oriental",
+      "name_ar": "مشكل مشاوي مهند",
+      "name_en": "Mohannad Mixed Grill",
+      "desc_ar": "كباب وشيش طاووق وريش غنم على الفحم مع أرز وسلطة وحمص",
+      "desc_en": "Kebab, shish tawook and lamb ribs on charcoal with rice, salad and hummus",
+      "price": 65,
+      "tone": "#8a4020",
+      "available": true,
+      "chef": true
+    },
+    {
+      "id": "o2",
+      "category": "oriental",
+      "name_ar": "شيش طاووق",
+      "name_en": "Shish Tawook",
+      "desc_ar": "صدور دجاج متبلة على الفحم مع ثومية",
+      "desc_en": "Marinated chicken breast on charcoal with garlic sauce",
+      "price": 38,
+      "tone": "#b3592d",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "o3",
+      "category": "oriental",
+      "name_ar": "ريش غنم",
+      "name_en": "Lamb Ribs",
+      "desc_ar": "ريش مشوية طرية مع خضار مشوية",
+      "desc_en": "Tender grilled lamb ribs with grilled vegetables",
+      "price": 78,
+      "tone": "#7a3b1c",
+      "available": false,
+      "chef": false
+    },
+    {
+      "id": "o4",
+      "category": "oriental",
+      "name_ar": "كباب بالصينية",
+      "name_en": "Kebab Sineyeh",
+      "desc_ar": "كباب لحم مع بندورة وبصل بالفرن",
+      "desc_en": "Oven-baked kebab with tomato and onion",
+      "price": 42,
+      "tone": "#9a5a2b",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "o5",
+      "category": "oriental",
+      "name_ar": "مسخن",
+      "name_en": "Musakhan",
+      "desc_ar": "خبز طابون ودجاج وبصل وسماق وزيت زيتون",
+      "desc_en": "Taboon bread, chicken, onion, sumac and olive oil",
+      "price": 36,
+      "tone": "#c98a3d",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "o6",
+      "category": "oriental",
+      "name_ar": "حمص بالطحينة",
+      "name_en": "Hummus",
+      "desc_ar": "حمص كريمي مع زيت زيتون وصنوبر",
+      "desc_en": "Creamy hummus with olive oil and pine nuts",
+      "price": 14,
+      "tone": "#d8c08a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "w1",
+      "category": "western",
+      "name_ar": "برجر مهند",
+      "name_en": "Mohannad Burger",
+      "desc_ar": "لحم بقر 200غ وجبنة شيدر وصوص خاص مع بطاطا",
+      "desc_en": "200g beef, cheddar, special sauce with fries",
+      "price": 34,
+      "tone": "#c4783a",
+      "available": true,
+      "chef": true
+    },
+    {
+      "id": "w2",
+      "category": "western",
+      "name_ar": "بيتزا مارغريتا",
+      "name_en": "Margherita Pizza",
+      "desc_ar": "صلصة طماطم وموزاريلا وريحان",
+      "desc_en": "Tomato sauce, mozzarella and basil",
+      "price": 32,
+      "tone": "#d9503a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "w3",
+      "category": "western",
+      "name_ar": "باستا ألفريدو",
+      "name_en": "Fettuccine Alfredo",
+      "desc_ar": "فيتوتشيني بصلصة كريمة وفطر ودجاج",
+      "desc_en": "Fettuccine in cream sauce with mushroom and chicken",
+      "price": 36,
+      "tone": "#e8d6a8",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "w4",
+      "category": "western",
+      "name_ar": "ستيك لحم",
+      "name_en": "Beef Steak",
+      "desc_ar": "ستيك 250غ مع خضار وصوص الفلفل",
+      "desc_en": "250g steak with vegetables and pepper sauce",
+      "price": 72,
+      "tone": "#6b2f1a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "s1",
+      "category": "salads",
+      "name_ar": "فتوش",
+      "name_en": "Fattoush",
+      "desc_ar": "خضار طازجة وخبز مقرمش ودبس رمان",
+      "desc_en": "Fresh vegetables, crispy bread and pomegranate molasses",
+      "price": 18,
+      "tone": "#4fae5f",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "s2",
+      "category": "salads",
+      "name_ar": "تبولة",
+      "name_en": "Tabbouleh",
+      "desc_ar": "بقدونس وبندورة وبرغل وليمون",
+      "desc_en": "Parsley, tomato, bulgur and lemon",
+      "price": 16,
+      "tone": "#3f9a4f",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "s3",
+      "category": "salads",
+      "name_ar": "سلطة سيزر",
+      "name_en": "Caesar Salad",
+      "desc_ar": "خس وصدر دجاج وجبنة بارميزان",
+      "desc_en": "Lettuce, chicken and parmesan",
+      "price": 24,
+      "tone": "#8cc26a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "d1",
+      "category": "desserts",
+      "name_ar": "كنافة نابلسية",
+      "name_en": "Nabulsi Kunafa",
+      "desc_ar": "جبنة نابلسية وقطر وفستق",
+      "desc_en": "Nabulsi cheese, syrup and pistachio",
+      "price": 20,
+      "tone": "#e8a23a",
+      "available": true,
+      "chef": true
+    },
+    {
+      "id": "d2",
+      "category": "desserts",
+      "name_ar": "تشيز كيك",
+      "name_en": "Cheesecake",
+      "desc_ar": "كيك جبنة مع صلصة التوت",
+      "desc_en": "Cheesecake with berry sauce",
+      "price": 18,
+      "tone": "#f0d6c0",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "d3",
+      "category": "desserts",
+      "name_ar": "أم علي",
+      "name_en": "Om Ali",
+      "desc_ar": "حلى ساخن بالحليب والمكسرات",
+      "desc_en": "Warm milk pudding with nuts",
+      "price": 16,
+      "tone": "#e6c58a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "k1",
+      "category": "drinks",
+      "name_ar": "قهوة عربية",
+      "name_en": "Arabic Coffee",
+      "desc_ar": "قهوة بالهيل",
+      "desc_en": "Cardamom coffee",
+      "price": 6,
+      "tone": "#4a2f1c",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "k2",
+      "category": "drinks",
+      "name_ar": "عصير برتقال طازج",
+      "name_en": "Fresh Orange Juice",
+      "desc_ar": "برتقال طبيعي 100%",
+      "desc_en": "100% natural orange",
+      "price": 12,
+      "tone": "#f08a1c",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "k3",
+      "category": "drinks",
+      "name_ar": "ليمون بالنعنع",
+      "name_en": "Lemon Mint",
+      "desc_ar": "ليمون طازج ونعنع",
+      "desc_en": "Fresh lemon and mint",
+      "price": 12,
+      "tone": "#9acd4a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "m1",
+      "category": "mojito",
+      "name_ar": "موهيتو نعنع",
+      "name_en": "Classic Mojito",
+      "desc_ar": "نعنع وليمون وصودا",
+      "desc_en": "Mint, lime and soda",
+      "price": 16,
+      "tone": "#4fae8f",
+      "available": true,
+      "chef": true
+    },
+    {
+      "id": "m2",
+      "category": "mojito",
+      "name_ar": "موهيتو فراولة",
+      "name_en": "Strawberry Mojito",
+      "desc_ar": "فراولة ونعنع وليمون",
+      "desc_en": "Strawberry, mint and lime",
+      "price": 18,
+      "tone": "#e0486a",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "m3",
+      "category": "mojito",
+      "name_ar": "موهيتو باشن فروت",
+      "name_en": "Passion Fruit Mojito",
+      "desc_ar": "باشن فروت ونعنع",
+      "desc_en": "Passion fruit and mint",
+      "price": 18,
+      "tone": "#f0b020",
+      "available": true,
+      "chef": false
+    },
+    {
+      "id": "m4",
+      "category": "mojito",
+      "name_ar": "موهيتو أزرق",
+      "name_en": "Blue Mojito",
+      "desc_ar": "بلو كوراساو وليمون ونعنع",
+      "desc_en": "Blue curacao, lime and mint",
+      "price": 18,
+      "tone": "#2a8fe0",
+      "available": false,
+      "chef": false
+    }
+  ]
+}
