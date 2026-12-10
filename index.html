@@ -1,5 +1,8 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210c";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b0f">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><script>window.APP_V="20261210d";(function(){let busy=0;async function c(){if(busy)return;busy=1;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==window.APP_V){const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}busy=0}setInterval(c,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()});window.addEventListener('pageshow',c);c()})()</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b0f">
 <title>مطعم مهند · Menu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>#menuNetwork{margin:12px 20px 0;padding:9px 13px;border-radius:12px;border:1px solid #e9c27a55;background:#2a2118;color:#f4d7a0;font-size:13px;line-height:1.6} .orderHint{font-size:12px;color:var(--gold);margin:10px 0}</style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--gold:#e9c27a;--teal:#3bd1b0;--tx:#f4efe8;--mu:#8f9aa6}
@@ -51,6 +54,7 @@ h2{font-size:15px;color:#cfd6dd;font-weight:500;padding:0 20px;margin:22px 0 10p
 .item .qty button{width:28px}.item .qty span{min-width:18px}#csh .in h3{margin-top:44px}
 </style></head><body>
 <div class=top><div class=logo><div class=lg id=lg></div><div class=nm><b id=rn></b><span id=tg></span></div></div><button class="lang glass" id=lang>EN</button></div>
+<p id="menuNetwork" role="status" hidden></p>
 <div class="search glass"><svg width=18 height=18 viewBox="0 0 24 24" fill="none" stroke="#8b95a1" stroke-width="2"><circle cx=11 cy=11 r=7 /><path d="M20 20l-4-4"/></svg><input id=q placeholder="ابحث عن صنف…" autocomplete=off></div>
 <div id=chefw></div>
 <div class=cats id=cats></div>
@@ -60,13 +64,17 @@ h2{font-size:15px;color:#cfd6dd;font-weight:500;padding:0 20px;margin:22px 0 10p
 <div class=toast id=toast></div>
 <div class=sheet id=sheet><div class=sh id=sh style="position:relative"></div></div>
 <div class=sheet id=csheet><div class=sh id=csh style="position:relative"></div></div>
-<script src="config.js?v=20261210c"></script><script src="db.js?v=20261210c"></script>
+<script src="config.js?v=20261210d"></script><script src="db.js?v=20261210d"></script>
 <script>
 let D,L=localStorage.lang||'ar',C='all',Q='',CART={};
 try{CART=JSON.parse(localStorage.cart||'{}')}catch(e){}
 const T={ar:{s:'ابحث عن صنف…',all:'الكل',chef:'★ اختيار الشيف',pick:'الأكثر طلباً',av:'متوفر ✓',na:'غير متوفر',none:'لا نتائج',tbl:'طاولة',cart:'السلة',total:'المجموع',send:'إرسال الطلب',fail:'تعذر إرسال الطلب، جرب مرة ثانية',notes:'ملاحظات للمطبخ (اختياري)…',empty:'السلة فاضية، ضيف أصناف من المنيو',added:'انضاف للسلة ✓',add:'أضف للسلة',ordern:'طلب جديد',fromtbl:'الطاولة',notbl:'بدون رقم طاولة',items:'صنف'},
 en:{s:'Search the menu…',all:'All',chef:'★ Chef\'s pick',pick:'Popular',av:'Available ✓',na:'Unavailable',none:'No results',tbl:'Table',cart:'Cart',total:'Total',send:'Send order',fail:'Could not send the order, try again',notes:'Notes for the kitchen (optional)…',empty:'Cart is empty, add dishes from the menu',added:'Added to cart ✓',add:'Add to cart',ordern:'New order',fromtbl:'Table',notbl:'No table number',items:'items'}};
 const tn=new URLSearchParams(location.search).get('t');
+const netText={ar:{banner:'بدون اتصال · المنيو نسخة محفوظة والأسعار ممكن تتغير.',send:'لإرسال الطلب، رجّع الاتصال أو اطلب من طاقم المطعم.'},en:{banner:'Offline · This is a saved menu. Prices may have changed.',send:'Reconnect to send your order, or order with restaurant staff.'}};
+function showNetwork(){const notice=$('menuNetwork');notice.hidden=navigator.onLine;notice.textContent=netText[L].banner;const send=$('orderSend');if(send)send.disabled=!navigator.onLine||!cartCount();const hint=$('orderHint');if(hint){hint.hidden=navigator.onLine;hint.textContent=netText[L].send}}
+addEventListener('online',showNetwork);addEventListener('offline',showNetwork);
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const $=id=>document.getElementById(id);
 function art(it,s){return it.img||true?`<img src="${it.img_url||('img/'+it.id+'.jpg')}" width=${s} height=${s} loading=lazy style="object-fit:cover;border-radius:${s>150?'50%':'18px'};display:block" onerror="this.style.display='none'">`:''}
 const nm=i=>L=='ar'?i.name_ar:i.name_en,ds=i=>L=='ar'?i.desc_ar:i.desc_en,cur=()=>D.restaurant.currency;
@@ -95,7 +103,7 @@ function render(){D.restaurant=Object.assign({},D.restaurant,BRAND.restaurant);d
  if(!its.length)h=`<div class=empty>${T[L].none}</div>`;
  else{let last='';its.forEach(i=>{if(C=='all'&&!q&&i.category!=last){last=i.category;h+=`<h2>${D.categories.find(c=>c.id==last)[L]}</h2>`}
   h+=`<div class="item glass ${i.available?'':'out'}" onclick="open_('${i.id}')"><div class=th style="background:radial-gradient(circle at 35% 30%,${i.tone}66,#0d0e12)">${art(i,92)}</div><div class=inf><b>${nm(i)}${i.available?'':`<span class=badge>${T[L].na}</span>`}</b><small>${ds(i)}</small><span class=p>${cur()} ${i.price}</span></div>${rowBtn(i)}</div>`})}
- $('list').innerHTML=h;$('ft').textContent=r.name_en;renderBar();
+ $('list').innerHTML=h;$('ft').textContent=r.name_en;renderBar();showNetwork();
 }
 function setC(c){C=c;render();scrollTo({top:0})}
 function open_(id){const i=D.items.find(x=>x.id==id);const q=CART[i.id]||0;
@@ -120,8 +128,8 @@ function renderCart(){
    h+=`<div class=crow><div class=ci><b>${nm(i)}</b><small>${cur()} ${i.price}</small></div><div class=qty><button onclick="setQty('${id}',${q-1})">−</button><span>${q}</span><button onclick="setQty('${id}',${q+1})">+</button></div><span class=lp>${cur()} ${i.price*q}</span><button class=crm onclick="setQty('${id}',0)">🗑</button></div>`});
   h+=`<input class=notein id=onotes placeholder="${T[L].notes}"><div class=ctotal><b>${T[L].total}</b><span>${cur()} ${cartTotal()}</span></div>`;
  }
- h+=`<button class=wbtn ${ids.length?'':'disabled'} onclick="sendOrder()">✔ ${T[L].send}</button></div>`;
- $('csh').innerHTML=h;
+ h+=`<p class=orderHint id=orderHint hidden></p><button class=wbtn id=orderSend ${ids.length?'':'disabled'} onclick="sendOrder()">✔ ${T[L].send}</button></div>`;
+ $('csh').innerHTML=h;showNetwork();
 }
 const ST={ar:{new:'✅ تم استلام طلبك',preparing:'👨‍🍳 طلبك قيد التحضير',ready:'🍽 طلبك جاهز',done:'تم التسليم، بالهنا والشفا',cancelled:'❌ تم إلغاء الطلب',close:'إغلاق',ord:'رقم الطلب'},en:{new:'✅ Order received',preparing:'👨‍🍳 Being prepared',ready:'🍽 Ready',done:'Delivered, enjoy!',cancelled:'❌ Order cancelled',close:'Close',ord:'Order'}};
 let MY=[];try{MY=JSON.parse(localStorage.myOrders||'[]').filter(o=>o.status!='done'&&o.status!='cancelled'&&Date.now()-o.t<6*3600e3)}catch(e){MY=[]}
@@ -136,6 +144,7 @@ function watchMine(o){const stop=DB.watchOrder(o.id,r=>{const m=MY.find(x=>x.id=
   else toast(ST[L][r.status])})}
 MY.forEach(watchMine);renderChip();
 async function sendOrder(){
+ if(!navigator.onLine){showNetwork();toast(netText[L].send);return}
  const ids=Object.keys(CART).filter(id=>CART[id]>0);if(!ids.length)return;
  const r=D.restaurant;let lines=[`${T[L].ordern} · ${L=='ar'?r.name_ar:r.name_en}`,tn?`${T[L].fromtbl}: ${tn}`:T[L].notbl,''];
  const items=[];
@@ -149,5 +158,12 @@ async function sendOrder(){
 }
 $('q').oninput=e=>{Q=e.target.value;render()};
 $('lang').onclick=()=>{L=L=='ar'?'en':'ar';localStorage.lang=L;render()};
-fetch('menu.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;try{const o=JSON.parse(localStorage.menuOverride||'null');if(o&&o.demo)D=o.data}catch(e){}render();DB.watchMenu(m=>{if(m){D=m;render()}})});
+fetch('menu.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ D=d;
+ try{const saved=JSON.parse(localStorage.getItem('mm_public_menu')||'null');if(saved&&Array.isArray(saved.items)&&Array.isArray(saved.categories)&&saved.restaurant)D=saved;const o=JSON.parse(localStorage.menuOverride||'null');if(o&&o.demo)D=o.data}catch{}
+ render();
+ let watching=false;
+ function watch(){if(watching||!navigator.onLine)return;watching=true;DB.watchMenu(m=>{if(m&&Array.isArray(m.items)&&Array.isArray(m.categories)&&m.restaurant){try{localStorage.setItem('mm_public_menu',JSON.stringify(m))}catch{}D=m;render()}})}
+ watch();addEventListener('online',watch);
+});
 </script></body></html>
