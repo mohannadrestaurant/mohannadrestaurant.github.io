@@ -31,3 +31,10 @@ The anon key in config.js is public by design; data is protected by the RLS rule
 
 ## Deploy (free)
 Push the folder to a GitHub repo and enable Pages (Settings > Pages > main / root). Regenerate the QR codes if the URL changes.
+
+## Using the menu during an internet outage
+- Open the public menu online once on each phone/browser and let it finish loading. The browser can then reopen the menu using its saved copy, including the bundled photos. Custom uploaded photos aren't part of the bundled offline copy. Browser storage can be cleared or evicted.
+- The cart is a draft. Send is disabled while the device is offline, no order is queued or sent automatically, and staff can take the order manually. Staff pages, sign-in, and sharing orders between devices still need the internet.
+- To support a first-time scan and instant orders without internet, run a separate on-site server with an on-site database and a local Wi-Fi network. New QR codes would use the local address. This deployment does not include that server or network.
+- To work on the code offline, download/clone it while connected and use the local server command above. The bundled public menu can be changed and previewed offline. The live backend, hosted deployment and GitHub pushes still need a connection.
+- On future deploys, bump the cache name and script versions in sw.js together with version.json and the three HTML files. Update the photo list when bundled photos are added or removed.

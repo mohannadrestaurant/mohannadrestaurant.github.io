@@ -1,0 +1,20 @@
+{
+ "name": "مطعم مهند · Menu",
+ "short_name": "مطعم مهند",
+ "description": "Restaurant QR menu",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#0a0b0f",
+ "theme_color": "#0a0b0f",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
