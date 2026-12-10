@@ -2,7 +2,7 @@
 const CACHE='mm-public-menu-20261210d';
 const ROOT=new URL('./',self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
-const FILES=['index.html','menu.json','bg.png','config.js?v=20261210d','db.js?v=20261210d','manifest.webmanifest','icon-192.png','icon-512.png'];
+const FILES=['index.html','menu.json','bg.png','config.js?v=20261210d','db.js?v=20261210d','manifest.webmanifest','icon.svg'];
 const PHOTOS=["img/d1.jpg", "img/d2.jpg", "img/d3.jpg", "img/k1.jpg", "img/k2.jpg", "img/k3.jpg", "img/m1.jpg", "img/m2.jpg", "img/m3.jpg", "img/m4.jpg", "img/o1.jpg", "img/o2.jpg", "img/o3.jpg", "img/o4.jpg", "img/o5.jpg", "img/o6.jpg", "img/s1.jpg", "img/s2.jpg", "img/s3.jpg", "img/w1.jpg", "img/w2.jpg", "img/w3.jpg", "img/w4.jpg"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
